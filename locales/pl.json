@@ -332,6 +332,8 @@
     "capturePreview": "Przechwyć podgląd",
     "refreshAction": "Odśwież",
     "capture": "Przechwyć",
+    "chooseImage": "Wybierz obraz",
+    "chooseImageFailed": "Nie można użyć tego obrazu. Spróbuj innego.",
     "capturing": "Przechwytywanie…",
     "coverNone": "Nie znaleziono obrazu okładki",
     "blockAds": "Blokuj reklamy i moduły śledzące"

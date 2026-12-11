@@ -48,6 +48,8 @@ export interface ScreenshotSyncHost {
 export const SCREENSHOT_BUCKET = 'nori-screenshots'
 export const SCREENSHOT_WIDTH = 640
 export const SCREENSHOT_QUALITY = 0.7
+/** A chosen preview image keeps its top at most this many times as tall as it is wide. */
+export const PICKED_IMAGE_MAX_ASPECT = 2
 export const SCREENSHOT_SIGNED_URL_SECONDS = 60
 // An object may belong to a capture whose bookmark row has not reached this device yet, and a
 // replaced one to a device that has not pulled the new pointer: both must outlive the wait.

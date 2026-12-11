@@ -332,6 +332,8 @@
     "capturePreview": "Acquisisci anteprima",
     "refreshAction": "Aggiorna",
     "capture": "Acquisisci",
+    "chooseImage": "Scegli immagine",
+    "chooseImageFailed": "Impossibile usare questa immagine. Provane un’altra.",
     "capturing": "Acquisizione…",
     "coverNone": "Nessuna immagine di copertina trovata",
     "blockAds": "Blocca annunci e tracker"

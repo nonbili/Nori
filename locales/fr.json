@@ -332,6 +332,8 @@
     "capturePreview": "Capturer l’aperçu",
     "refreshAction": "Actualiser",
     "capture": "Capturer",
+    "chooseImage": "Choisir une image",
+    "chooseImageFailed": "Impossible d’utiliser cette image. Essayez-en une autre.",
     "capturing": "Capture…",
     "coverNone": "Aucune image de couverture trouvée",
     "blockAds": "Bloquer les publicités et les traceurs"

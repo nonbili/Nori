@@ -332,6 +332,8 @@
     "capturePreview": "Ambil pratinjau",
     "refreshAction": "Segarkan",
     "capture": "Ambil",
+    "chooseImage": "Pilih gambar",
+    "chooseImageFailed": "Tidak dapat menggunakan gambar ini. Coba gambar lain.",
     "capturing": "Mengambil…",
     "coverNone": "Gambar sampul tidak ditemukan",
     "blockAds": "Blokir iklan dan pelacak"

@@ -332,6 +332,8 @@
     "capturePreview": "Előnézet rögzítése",
     "refreshAction": "Frissítés",
     "capture": "Rögzítés",
+    "chooseImage": "Kép kiválasztása",
+    "chooseImageFailed": "Ezt a képet nem lehetett használni. Próbálj egy másikat.",
     "capturing": "Rögzítés…",
     "coverNone": "Nem található borítókép",
     "blockAds": "Hirdetések és nyomkövetők blokkolása"

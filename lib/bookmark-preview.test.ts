@@ -14,6 +14,7 @@ import {
   updatePreviewBookmarks,
   retainEditorPreview,
   saveRenderedPreview,
+  saveCustomPreview,
   shownPreview,
   warmShownPreviews,
 } from './bookmark-preview'
@@ -195,6 +196,24 @@ describe('bookmark previews', () => {
     expect((await readPreview(previewKey(url, 'screenshot')))!.owner).toBe('user-1')
     await saveRenderedPreview(url, 'page-image', { description: '', imageUrl: '' })
     expect((await readPreview(previewKey(url, 'page-image')))!.owner).toBeUndefined()
+  })
+  it('saves a chosen image as the screenshot, keeps it on load, and asks to sync it', async () => {
+    const url = 'https://custom.example/'
+    await writePreview(previewKey(url, 'page-image'), { description: 'Cover text', imageUrl: '', imageUri: '', savedAt: 1 })
+    let synced = 0
+    setScreenshotCaptured(() => synced++)
+    setScreenshotOwner(() => 'user-1')
+    const changed: string[] = []
+    const stop = onPreviewChange((key) => changed.push(key))
+    const image = 'data:image/jpeg;base64,Y3VzdG9t'
+    await saveCustomPreview(url, image)
+    stop()
+    const key = previewKey(url, 'screenshot')
+    expect(await readPreview(key)).toMatchObject({ description: 'Cover text', imageUri: image, owner: 'user-1' })
+    expect(changed).toEqual([key])
+    expect(synced).toBe(1)
+    setPageFetch(async () => new Response(html, { headers: { 'content-type': 'text/html' } }))
+    expect((await loadBookmarkPreview(url, 'screenshot')).imageUri).toBe(image)
   })
   it('does not erase a screenshot that arrives while a tile is loading its text', async () => {
     const url = 'https://arriving.example/'

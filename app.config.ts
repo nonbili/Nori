@@ -35,6 +35,9 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
         'android.permission.READ_MEDIA_VIDEO',
         'android.permission.READ_MEDIA_AUDIO',
         'android.permission.READ_MEDIA_VISUAL_USER_SELECTED',
+        // expo-image-picker's camera and microphone, which only picking from the library never uses.
+        'android.permission.CAMERA',
+        'android.permission.RECORD_AUDIO',
       ],
     },
     plugins: [
@@ -106,6 +109,17 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
           photosPermission: false,
           savePhotosPermission: 'Allow $(PRODUCT_NAME) to save shared images to your photos.',
           granularPermissions: [],
+        },
+      ],
+      [
+        // Only picks a bookmark's preview image through the system photo picker, which needs no
+        // permission. The strings are never shown, but App Store checks want them for the camera and
+        // library code the module links; Android blocks the camera and microphone above.
+        'expo-image-picker',
+        {
+          photosPermission: 'Allow $(PRODUCT_NAME) to use a photo you choose as a bookmark preview.',
+          cameraPermission: '$(PRODUCT_NAME) does not use the camera.',
+          microphonePermission: '$(PRODUCT_NAME) does not use the microphone.',
         },
       ],
       [

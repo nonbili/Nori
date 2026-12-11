@@ -358,6 +358,29 @@ export async function saveRenderedPreview(
 }
 
 /**
+ * Saves an image the user chose as this page's screenshot, for sites whose cover image cannot be
+ * fetched and whose page cannot be captured well. It then stays, syncs and is replaced like a
+ * capture: only a manual refresh takes a new screenshot over it.
+ */
+export async function saveCustomPreview(url: string, imageUri: string) {
+  const key = previewKey(url, 'screenshot')
+  pending.get(key)?.controller.abort()
+  // A page never screenshotted yet still has its text from the cover image's record.
+  const description =
+    (await readPreview(key))?.description || (await readPreview(previewKey(url, 'page-image')))?.description || ''
+  const owner = screenshotOwner?.()
+  await writePreview(key, {
+    description,
+    imageUrl: '',
+    imageUri,
+    savedAt: Date.now(),
+    ...(owner ? { owner } : {}),
+  })
+  listeners.forEach((listener) => listener(key))
+  screenshotCaptured?.()
+}
+
+/**
  * Drops the screenshots saved here for these pages, keeping their text. For a change of account:
  * they are keyed by URL, so they would otherwise count as the new account's and upload to it.
  */

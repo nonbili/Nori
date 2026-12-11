@@ -332,6 +332,8 @@
     "capturePreview": "捕获预览",
     "refreshAction": "刷新",
     "capture": "捕获",
+    "chooseImage": "选择图片",
+    "chooseImageFailed": "无法使用此图片，请换一张试试。",
     "capturing": "捕获中…",
     "coverNone": "未找到封面图",
     "blockAds": "拦截广告和跟踪器"

@@ -332,6 +332,8 @@
     "capturePreview": "Önizlemeyi yakala",
     "refreshAction": "Yenile",
     "capture": "Yakala",
+    "chooseImage": "Görsel seç",
+    "chooseImageFailed": "Bu görsel kullanılamadı. Başka bir görsel deneyin.",
     "capturing": "Yakalanıyor…",
     "coverNone": "Kapak görseli bulunamadı",
     "blockAds": "Reklamları ve izleyicileri engelle"

@@ -332,6 +332,8 @@
     "capturePreview": "Capturar vista previa",
     "refreshAction": "Actualizar",
     "capture": "Capturar",
+    "chooseImage": "Elegir imagen",
+    "chooseImageFailed": "No se pudo usar esta imagen. Pruebe con otra.",
     "capturing": "Capturando…",
     "coverNone": "No se encontró imagen de portada",
     "blockAds": "Bloquear anuncios y rastreadores"

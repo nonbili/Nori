@@ -22,6 +22,7 @@ import { useSharedStateBridge } from './useSharedStateBridge'
 import { installPreviewCapture } from '../lib/preview-capture'
 import { request } from '../lib/client'
 import { setScreenshotCaptured, setScreenshotOwner } from 'nori-root/lib/bookmark-preview'
+import { setPreviewImagePicking } from 'nori-root/lib/pick-image'
 import { auth$ } from 'nori-root/states/auth'
 import { setSocialPostSaved } from 'nori-root/lib/saved-social-post'
 import { systemLanguage } from '../lib/language'
@@ -134,6 +135,7 @@ function ReadyApp({
 }
 
 export function NativeApp({ mode }: { mode: 'popup' | 'tab' }) {
+  setPreviewImagePicking(!(mode === 'popup' && import.meta.env.FIREFOX))
   const state = useSnapshot()
   if (!state.snapshot) {
     return <View className="flex-1 bg-canvas" />

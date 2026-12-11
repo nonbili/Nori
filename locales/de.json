@@ -332,6 +332,8 @@
     "capturePreview": "Vorschau erfassen",
     "refreshAction": "Neu laden",
     "capture": "Erfassen",
+    "chooseImage": "Bild auswählen",
+    "chooseImageFailed": "Dieses Bild konnte nicht verwendet werden. Versuchen Sie ein anderes.",
     "capturing": "Wird erfasst…",
     "coverNone": "Kein Titelbild gefunden",
     "blockAds": "Werbung und Tracker blockieren"

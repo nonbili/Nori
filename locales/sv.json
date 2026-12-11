@@ -332,6 +332,8 @@
     "capturePreview": "Fånga förhandsvisning",
     "refreshAction": "Uppdatera",
     "capture": "Fånga",
+    "chooseImage": "Välj bild",
+    "chooseImageFailed": "Det gick inte att använda den här bilden. Prova en annan.",
     "capturing": "Fångar…",
     "coverNone": "Ingen omslagsbild hittades",
     "blockAds": "Blockera annonser och spårare"

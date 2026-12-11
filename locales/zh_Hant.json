@@ -332,6 +332,8 @@
     "capturePreview": "擷取預覽",
     "refreshAction": "重新整理",
     "capture": "擷取",
+    "chooseImage": "選擇圖片",
+    "chooseImageFailed": "無法使用此圖片，請換一張試試。",
     "capturing": "擷取中…",
     "coverNone": "未找到封面圖",
     "blockAds": "阻擋廣告與追蹤器"

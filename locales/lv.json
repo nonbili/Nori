@@ -332,6 +332,8 @@
     "capturePreview": "Tvert priekšskatījumu",
     "refreshAction": "Atsvaidzināt",
     "capture": "Tvert",
+    "chooseImage": "Izvēlēties attēlu",
+    "chooseImageFailed": "Šo attēlu nevarēja izmantot. Mēģiniet citu.",
     "capturing": "Tver…",
     "coverNone": "Nav atrasts vāka attēls",
     "blockAds": "Bloķēt reklāmas un izsekotājus"

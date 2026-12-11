@@ -332,6 +332,8 @@
     "capturePreview": "プレビューを取得",
     "refreshAction": "更新",
     "capture": "取得",
+    "chooseImage": "画像を選択",
+    "chooseImageFailed": "この画像は使用できませんでした。別の画像をお試しください。",
     "capturing": "取得中…",
     "coverNone": "カバー画像が見つかりません",
     "blockAds": "広告とトラッカーをブロック"

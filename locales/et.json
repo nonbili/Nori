@@ -332,6 +332,8 @@
     "capturePreview": "Jäädvusta eelvaade",
     "refreshAction": "Värskenda",
     "capture": "Jäädvusta",
+    "chooseImage": "Vali pilt",
+    "chooseImageFailed": "Seda pilti ei saanud kasutada. Proovi mõnda teist.",
     "capturing": "Jäädvustamine…",
     "coverNone": "Kaanepilti ei leitud",
     "blockAds": "Blokeeri reklaamid ja jälitajad"

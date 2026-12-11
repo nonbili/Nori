@@ -19,7 +19,8 @@ import { showToast } from '@/lib/toast'
 import { parseHttpUrl } from '@/lib/url'
 import { Choice } from '@/components/bookmark/PreviewSettings'
 import { BookmarkPreviewContent } from '@/components/bookmark/BookmarkPreviewContent'
-import { loadBookmarkPreview, previewSource } from '@/lib/bookmark-preview'
+import { loadBookmarkPreview, previewSource, saveCustomPreview } from '@/lib/bookmark-preview'
+import { canPickPreviewImage, pickPreviewImage } from '@/lib/pick-image'
 import { enrichSavedBookmark } from '@/lib/saved-bookmark-metadata'
 import { autoSaveSocialPost } from '@/lib/social-post-autosave'
 import { useSavedSocialPost } from '@/components/bookmark/SavedSocialPost'
@@ -317,6 +318,37 @@ export const BookmarkEditorSheet: React.FC = () => {
     } finally { setPreviewLoading(false) }
   }
 
+  // An image of the user's own, for a site whose cover cannot be fetched or captured well. It is saved
+  // as the page's screenshot, so the bookmark switches to that source unless it already shows it.
+  const chooseImage = async () => {
+    let url: string
+    try {
+      url = parseHttpUrl(editor.url).href
+    } catch {
+      setPreviewError(t('bookmarks.invalidUrl'))
+      return
+    }
+    setPreviewError('')
+    let imageUri: string | undefined
+    try {
+      // Busy until the image is saved, through the shrink: Save then waits for the source switch below.
+      imageUri = await pickPreviewImage(() => setPreviewLoading(true))
+      if (!imageUri) return
+      await saveCustomPreview(url, imageUri)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      setPreviewError(message ? `${t('preview.chooseImageFailed')}\n${message}` : t('preview.chooseImageFailed'))
+      return
+    } finally {
+      setPreviewLoading(false)
+    }
+    // The sheet stays mounted: apply the switch to whichever edit of this page is open now.
+    const current = ui$.bookmarkEditor.peek()
+    if (current && current.url === editor.url && previewSource(current.previewSource, defaultImageSource) !== 'screenshot') {
+      ui$.bookmarkEditor.set({ ...current, previewSource: 'screenshot' })
+    }
+  }
+
   // The page in view, to dismiss a banner or get past a captcha that the refresh above captures as is.
   const canCapturePage = Platform.OS !== 'web' || previewPageDriver() != null
   const capturePage = () => {
@@ -451,6 +483,16 @@ export const BookmarkEditorSheet: React.FC = () => {
                 /> : null}
               </View>
             </View> : null}
+            {/^https?:\/\//i.test(editor.url) && canPickPreviewImage() ? <Pressable
+              accessibilityRole="button"
+              disabled={previewLoading}
+              onPress={() => void chooseImage()}
+              className="-mx-2 min-h-[36px] flex-row items-center gap-2 rounded-xl px-2 active:bg-muted"
+              style={{ opacity: previewLoading ? 0.4 : 1 }}
+            >
+              <MaterialIcons name="add-photo-alternate" size={18} color={themeColors.contentSecondary} />
+              <NoriText className="flex-1 text-sm text-content-secondary">{t('preview.chooseImage')}</NoriText>
+            </Pressable> : null}
             {previewError ? <NoriText accessibilityRole="alert" className="text-xs text-content-muted">{previewError}</NoriText> : null}
           </> : null}
         </View> : null}

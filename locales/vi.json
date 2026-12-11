@@ -332,6 +332,8 @@
     "capturePreview": "Chụp bản xem trước",
     "refreshAction": "Làm mới",
     "capture": "Chụp",
+    "chooseImage": "Chọn ảnh",
+    "chooseImageFailed": "Không thể dùng ảnh này. Hãy thử ảnh khác.",
     "capturing": "Đang chụp…",
     "coverNone": "Không tìm thấy ảnh bìa",
     "blockAds": "Chặn quảng cáo và trình theo dõi"

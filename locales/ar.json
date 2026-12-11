@@ -332,6 +332,8 @@
     "capturePreview": "التقاط المعاينة",
     "refreshAction": "تحديث",
     "capture": "التقاط",
+    "chooseImage": "اختيار صورة",
+    "chooseImageFailed": "تعذر استخدام هذه الصورة. جرّب صورة أخرى.",
     "capturing": "جارٍ الالتقاط…",
     "coverNone": "لم يتم العثور على صورة غلاف",
     "blockAds": "حظر الإعلانات وأدوات التتبع"

@@ -326,6 +326,8 @@
     "capturePreview": "Capture preview",
     "refreshAction": "Refresh",
     "capture": "Capture",
+    "chooseImage": "Choose image",
+    "chooseImageFailed": "Could not use this image. Try another one.",
     "capturing": "Capturing…",
     "coverNone": "No cover image found",
     "blockAds": "Block ads and trackers"
