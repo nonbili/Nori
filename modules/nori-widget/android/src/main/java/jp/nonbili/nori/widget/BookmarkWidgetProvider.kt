@@ -89,8 +89,26 @@ class BookmarkWidgetProvider : AppWidgetProvider() {
       )
 
       manager.updateAppWidget(widgetId, views)
-      @Suppress("DEPRECATION")
-      manager.notifyAppWidgetViewDataChanged(widgetId, R.id.nori_widget_list)
+      // Android 16 turns the adapter into a snapshot of rows inside updateAppWidget itself, which
+      // calls onDataSetChanged. notifyAppWidgetViewDataChanged there rebuilds that snapshot into
+      // the widget's last stored views, so rows of the list shown before leak into the new one.
+      if (!convertsAdapters()) {
+        @Suppress("DEPRECATION")
+        manager.notifyAppWidgetViewDataChanged(widgetId, R.id.nori_widget_list)
+      }
     }
+
+    /** Refreshes the rows only, after their data (such as a downloaded favicon) changed. */
+    fun refreshList(context: Context, widgetId: Int) {
+      val manager = AppWidgetManager.getInstance(context) ?: return
+      if (convertsAdapters()) {
+        updateWidget(context, manager, widgetId)
+      } else {
+        @Suppress("DEPRECATION")
+        manager.notifyAppWidgetViewDataChanged(widgetId, R.id.nori_widget_list)
+      }
+    }
+
+    private fun convertsAdapters() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
   }
 }

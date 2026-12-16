@@ -55,8 +55,7 @@ private class BookmarkWidgetFactory(
         }
       }
       if (fetched) {
-        @Suppress("DEPRECATION")
-        AppWidgetManager.getInstance(context).notifyAppWidgetViewDataChanged(widgetId, R.id.nori_widget_list)
+        BookmarkWidgetProvider.refreshList(context, widgetId)
       }
     }
   }
